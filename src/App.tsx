@@ -80,7 +80,8 @@ export default function App() {
       <Confirmacao />
       {!d.eu ? <Login /> : (
         <div className="flex h-full flex-col overflow-hidden">
-          <header className="flex h-14 shrink-0 items-center justify-between px-3" style={{ marginTop: 'var(--safe-top)' }}>
+          {/* preso no topo e com fundo sólido: sem isso o iOS 26 borra o alto da tela */}
+          <header className="sticky top-0 z-20 box-content flex h-14 shrink-0 items-center justify-between bg-background px-3" style={{ paddingTop: 'var(--safe-top)' }}>
             <div key={tela + secao} className={cn('flex items-center gap-2', nav.lado)}>
               {deDentro && <button aria-label="Voltar" onClick={() => (tela === 'jogo' ? ir('jogos') : secao ? ir('perfil') : ir(nav.aba))} className="grid size-11 place-items-center rounded-full active:scale-95"><ChevronLeft className="size-6" /></button>}
               {tela === 'inicio' && <Logo className="size-8" />}
