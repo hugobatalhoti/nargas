@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary);
+  --color-primary-foreground: #fff;
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive);
+  --color-destructive-foreground: #fff;
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-ativo: var(--ativo);
+
+  /* múltiplos de 4 */
+  --text-xs: 0.75rem; --text-xs--line-height: 1rem;
+  --text-sm: 1rem; --text-sm--line-height: 1.5rem;
+  --text-base: 1rem; --text-base--line-height: 1.5rem;
+  --text-lg: 1rem; --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem; --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem; --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem; --text-3xl--line-height: 2.5rem;
+
+  /* raio concêntrico: card 20, margem 8, dentro 12; dentro de uma moldura 12, margem 4, item 8 */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+}
+
+/* Cinza quase neutro (só um toque de azul) e uma única cor de destaque. */
+:root {
+  --background: #f2f3f5; --foreground: #17181b; --card: #ffffff; --muted: #e9eaed; --ativo: #ffffff;
+  --muted-foreground: #62666e; --border: #dfe1e5; --destructive: #c2362b; --success: #157347; --primary: #1560e0;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+.dark {
+  --background: #08090b; --foreground: #f7f7f8; --card: #111215; --muted: #1b1d21; --ativo: #31343b;
+  --muted-foreground: #9a9da5; --border: #25272c; --destructive: #e5564a; --success: #5fd095; --primary: #2f7dff;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { @apply h-full; }
+  body { @apply bg-background text-foreground font-sans text-base antialiased; overscroll-behavior: none; }
+  button, [role="tab"], label { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  ::-webkit-scrollbar { display: none; }
+}
+
+@utility card { @apply rounded-xl bg-card p-2 ring-1 ring-border; }
+@utility surge { animation: surge 320ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes surge { from { opacity: 0; translate: 0 12px; } }
+@keyframes sai { to { opacity: 0; translate: -32px 0; } }
+@keyframes da-direita { from { opacity: 0; translate: 48px 0; } }
+@keyframes da-esquerda { from { opacity: 0; translate: -48px 0; } }
+@keyframes estoura { from { opacity: 0; scale: .6; } }
+@keyframes cresce { from { width: 0; } }
+.da-direita { animation: da-direita 320ms cubic-bezier(.2,.8,.2,1) both; }
+.da-esquerda { animation: da-esquerda 320ms cubic-bezier(.2,.8,.2,1) both; }
+.estoura { animation: estoura 320ms cubic-bezier(.3,1.4,.5,1) both; }
+.cresce { animation: cresce 640ms cubic-bezier(.2,.8,.2,1) both; }
+/* corações e festa subindo na tela de vitória */
+@keyframes sobe { 0% { translate: 0 0; opacity: 0; scale: .6; } 15% { opacity: 1; } 100% { translate: 0 -90vh; opacity: 0; scale: 1.2; } }
+.sobe { position: absolute; bottom: -32px; opacity: 0; animation: sobe 2800ms ease-out 2 both; }
+/* cada item chega um pouco depois do anterior */
+.cascata > * { animation: surge 320ms cubic-bezier(.2,.8,.2,1) both; }
+.cascata > :nth-child(2) { animation-delay: 40ms; }
+.cascata > :nth-child(3) { animation-delay: 80ms; }
+.cascata > :nth-child(4) { animation-delay: 120ms; }
+.cascata > :nth-child(5) { animation-delay: 160ms; }
+.cascata > :nth-child(6) { animation-delay: 200ms; }
+.cascata > :nth-child(n+7) { animation-delay: 240ms; }
+.sai { animation: sai 200ms ease-in forwards !important; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+
+/* todo campo (digitar ou tocar) tem a mesma cara */
+input[data-slot="input"], textarea[data-slot="textarea"] { background: var(--muted); border-color: transparent; }
+/* linha divisória alinhada com o texto, sem encostar no quadro da esquerda */
+.divide-texto > * + *::before { content: ""; position: absolute; z-index: 1; top: 0; height: 1px; left: var(--recuo, 8px); right: 8px; background: var(--border); }
+
+/* o Sonner com a cara de fábrica; só as medidas em múltiplos de 4 e sem sombra. Raio 20, margem 12, botão 8 */
+[data-sonner-toaster] { --normal-bg: var(--card) !important; --normal-border: var(--border) !important; --normal-text: var(--foreground) !important; font-family: inherit !important; }
+[data-sonner-toast][data-styled="true"] { box-shadow: none !important; padding: 12px 12px 12px 16px !important; gap: 8px !important; border-radius: 20px !important; font-size: 16px !important; line-height: 24px !important; min-height: 56px; }
+[data-sonner-toast] [data-icon] { margin: 0 !important; width: 16px !important; height: 16px !important; }
+[data-sonner-toast] [data-button] { height: 32px !important; padding: 0 12px !important; border-radius: 8px !important; font-size: 16px !important; background: var(--foreground) !important; color: var(--background) !important; }
+/* o Desfazer precisa continuar clicável com uma folha aberta */
+[data-sonner-toaster] { pointer-events: auto; }
+/* com o teclado aberto, a barra e o botão solto saem do caminho */
+.teclado nav, .teclado .flutuante { display: none; }
+
+/* letras que entram e saem enquanto se digita */
+.letra-entra { animation: letra-entra .48s cubic-bezier(.2,.8,.2,1) both; }
+.letra-sai { animation: letra-sai .32s cubic-bezier(.5,0,.75,0) forwards; }
+@keyframes letra-entra {
+  0% { transform: translateY(12px) rotate(-16deg) scale(.5); opacity: 0; filter: blur(4px); }
+  56% { transform: translateY(-4px) rotate(4deg) scale(1.1); opacity: 1; filter: none; }
+  80% { transform: translateY(1px) rotate(-1deg) scale(.98); }
+  100% { transform: none; }
+}
+@keyframes letra-sai { to { transform: translateY(-16px) rotate(20deg) scale(.5); opacity: 0; filter: blur(4px); } }
+
+/* interruptor: cada borda com o seu tempo */
+.interruptor { left: 0; right: 20px; transition: left .32s cubic-bezier(.3,1.6,.5,1), right .32s cubic-bezier(.3,1.6,.5,1) .08s; }
+.interruptor[data-state="checked"] { left: 20px; right: 0; transition: right .32s cubic-bezier(.3,1.6,.5,1), left .32s cubic-bezier(.3,1.6,.5,1) .08s; }
+/* número que rola */
+.rola-entra { animation: rola-entra .36s cubic-bezier(.3,1.4,.5,1) both; }
+.rola-sai { animation: rola-sai .28s cubic-bezier(.4,0,.6,1) both; }
+@keyframes rola-entra { from { transform: translateY(calc(var(--dir) * 100%)); opacity: 0; } }
+@keyframes rola-sai { to { transform: translateY(calc(var(--dir) * -100%)); opacity: 0; } }
+
+/* grito do truco: a cor abre do meio, tudo bate junto, a tela treme e desmancha */
+.grito { animation: grito 2s ease both; }
+.grito-treme { animation: grito-treme .4s ease-out .24s both; }
+.grito-texto { animation: grito-bate .4s cubic-bezier(.3,1.6,.5,1) both; }
+.grito-carta { animation: grito-carta .56s cubic-bezier(.3,1.5,.5,1) .08s both; }
+.grito-base { animation: surge .32s ease .4s both; }
+.grito-anel { opacity: 0; animation: grito-anel .9s ease-out both; }
+.grito-naipe { animation: grito-naipe 1.2s cubic-bezier(.1,.7,.3,1) both; }
+@keyframes grito { 0% { opacity: 1; clip-path: circle(0 at 50% 50%); } 16%, 80% { opacity: 1; clip-path: circle(100% at 50% 50%); } 100% { opacity: 0; clip-path: circle(100% at 50% 50%); } }
+@keyframes grito-treme { 20% { translate: -8px 4px; } 40% { translate: 8px -4px; } 60% { translate: -4px 0; } 80% { translate: 4px 0; } }
+@keyframes grito-bate { from { opacity: 0; scale: 2.4; } }
+@keyframes grito-carta { from { opacity: 0; scale: .2; rotate: -24deg; } to { rotate: -4deg; } }
+.grito-carta { rotate: -4deg; }
+@keyframes grito-anel { 0% { opacity: 1; scale: .4; } 100% { opacity: 0; scale: 2.4; } }
+@keyframes grito-naipe { 0% { opacity: 0; translate: 0 0; scale: .4; } 16% { opacity: 1; } 100% { opacity: 0; translate: var(--x) var(--y); scale: 1; rotate: 48deg; } }
