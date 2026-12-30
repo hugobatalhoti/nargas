@@ -50,6 +50,7 @@
   --background: #f2f3f5; --foreground: #17181b; --card: #ffffff; --muted: #e9eaed; --ativo: #ffffff;
   --muted-foreground: #62666e; --border: #dfe1e5; --destructive: #c2362b; --success: #157347; --primary: #1560e0;
   --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --base: max(12px, min(var(--safe-bottom), 24px));
 }
 .dark {
   --background: #08090b; --foreground: #f7f7f8; --card: #111215; --muted: #1b1d21; --ativo: #31343b;

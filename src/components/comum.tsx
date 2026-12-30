@@ -217,7 +217,7 @@ export function Numero({ valor, formatar = String }: { valor: number; formatar?:
 /** A ação principal da tela: sempre aqui, acima da barra. */
 export function Flutuante({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return createPortal(
-    <Button onClick={onClick} className="flutuante estoura fixed right-3 z-30 rounded-full px-4" style={{ bottom: 'calc(88px + var(--safe-bottom))' }}>{children}</Button>,
+    <Button onClick={onClick} className="flutuante estoura fixed right-3 z-30 rounded-full px-4" style={{ bottom: 'calc(var(--base) + 76px)' }}>{children}</Button>,
     document.body,
   )
 }

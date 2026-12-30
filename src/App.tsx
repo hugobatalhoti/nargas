@@ -51,7 +51,9 @@ export default function App() {
   useEffect(() => {
     const sistema = matchMedia('(prefers-color-scheme: dark)')
     const aplicar = () => {
-      document.documentElement.classList.toggle('dark', d.tema === 'dark' || (d.tema === 'system' && sistema.matches))
+      const escuro = d.tema === 'dark' || (d.tema === 'system' && sistema.matches)
+      document.documentElement.classList.toggle('dark', escuro)
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', escuro ? '#08090b' : '#f2f3f5')
     }
     aplicar()
     sistema.addEventListener('change', aplicar)
@@ -99,7 +101,7 @@ export default function App() {
           </main>
           {/* todas as abas com o nome embaixo do ícone */}
           {/* a mesa de jogo usa a tela toda */}
-          {tela !== 'jogo' && <nav className="fixed inset-x-3 z-40 rounded-xl bg-card p-1 ring-1 ring-border" style={{ bottom: 'calc(12px + var(--safe-bottom))' }}>
+          {tela !== 'jogo' && <nav className="fixed inset-x-3 z-40 rounded-xl bg-card p-1 ring-1 ring-border" style={{ bottom: 'var(--base)' }}>
             <div className="relative grid grid-cols-5">
               {/* o fundo desliza até a aba atual; raio 20 − margem 4 = 16 */}
               <span aria-hidden className={cn('absolute inset-y-0 left-0 w-1/5 rounded-[16px] bg-muted transition-[translate,opacity] duration-500 ease-[cubic-bezier(.3,1.2,.5,1)]', aba < 0 && 'opacity-0')} style={{ translate: `${Math.max(0, aba) * 100}% 0` }} />

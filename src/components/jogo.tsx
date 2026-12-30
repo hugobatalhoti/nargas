@@ -31,7 +31,7 @@ export const Regras = ({ jogo, aberto }: { jogo: string; aberto?: boolean }) => 
 
 /** As ações do jogo, sempre no polegar. */
 export const Barra = ({ children }: { children: ReactNode }) => createPortal(
-  <div className="flutuante surge fixed inset-x-3 z-30 flex flex-col gap-2 rounded-xl bg-card p-2 ring-1 ring-border" style={{ bottom: 'calc(12px + var(--safe-bottom))' }}>{children}</div>,
+  <div className="flutuante surge fixed inset-x-3 z-30 flex flex-col gap-2 rounded-xl bg-card p-2 ring-1 ring-border" style={{ bottom: 'var(--base)' }}>{children}</div>,
   document.body,
 )
 
