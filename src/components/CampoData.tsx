@@ -3,7 +3,7 @@ import { CalendarClock, ChevronRight } from 'lucide-react'
 import { Moldura } from '@/components/comum'
 import { Modal, Roleta } from '@/components/sobreposto'
 import { Button } from '@/components/ui/button'
-import { dia, hoje } from '@/lib/utils'
+import { cn, dia, hoje } from '@/lib/utils'
 
 const daqui = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA') }
 const ate = (semana: number) => daqui((semana - new Date().getDay() + 7) % 7)
@@ -34,12 +34,15 @@ export function CampoData({ data, hora, passado, mudar }: { data: string; hora?:
           opcoes={[...atalhos.map((a): [string, string] => [a[0], a[0]]), ['Outra', passado ? 'Outra' : 'Outra data']]}
           className={passado ? '' : '[&>:last-child]:col-span-2'}
           tocar={(n) => { setOutra(n === 'Outra'); const a = atalhos.find((x) => x[0] === n); if (a) mudar(a[1], horaTexto) }} />
-        {(outra || marcado === 'Outra') && <div className="surge flex"><Roleta rotulo="Dia" opcoes={datas} valor={data} mudar={(v) => mudar(v, horaTexto)} /></div>}
-        {hora && (
-          <div className="flex items-center gap-2">
-            <Roleta rotulo="Hora" opcoes={HORAS} valor={h} mudar={(v) => mudar(data, `${v}:${m}`)} />
-            <span className="text-xl font-semibold">:</span>
-            <Roleta rotulo="Minutos" opcoes={MINUTOS} valor={m} mudar={(v) => mudar(data, `${h}:${v}`)} />
+        {/* dia, hora e minuto lado a lado: empilhados, o "Pronto" saía da tela */}
+        {(hora || outra || marcado === 'Outra') && (
+          <div className="flex shrink-0 items-center gap-1">
+            {(outra || marcado === 'Outra') && <div className="surge flex min-w-0 flex-1"><Roleta rotulo="Dia" opcoes={datas} valor={data} mudar={(v) => mudar(v, horaTexto)} /></div>}
+            {hora && <>
+              <div className={cn('flex', outra || marcado === 'Outra' ? 'w-16 shrink-0' : 'flex-1')}><Roleta rotulo="Hora" opcoes={HORAS} valor={h} mudar={(v) => mudar(data, `${v}:${m}`)} /></div>
+              <span className="text-xl font-semibold">:</span>
+              <div className={cn('flex', outra || marcado === 'Outra' ? 'w-16 shrink-0' : 'flex-1')}><Roleta rotulo="Minutos" opcoes={MINUTOS} valor={m} mudar={(v) => mudar(data, `${h}:${v}`)} /></div>
+            </>}
           </div>
         )}
         <Button type="button" onClick={() => setAberto(false)}>Pronto</Button>

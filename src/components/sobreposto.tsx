@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 // Janelas por cima de tudo. data-acima impede que a folha de trás feche ao tocar nelas.
 const FUNDO = 'fixed inset-0 z-[80] bg-black/60 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0'
-const CAIXA = 'pointer-events-auto fixed inset-x-0 bottom-0 z-[80] flex max-h-[80%] flex-col gap-3 overflow-y-auto rounded-t-[32px] bg-card px-5 pt-5 pb-[calc(20px+var(--safe-bottom))] outline-none duration-300 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom'
+const CAIXA = 'pointer-events-auto fixed inset-x-0 bottom-0 z-[80] flex max-h-[92%] flex-col gap-3 overflow-y-auto rounded-t-[32px] bg-card px-5 pt-5 pb-[calc(20px+var(--safe-bottom))] outline-none duration-300 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom'
 
 export function Modal({ aberto, fechar, titulo, children }: { aberto: boolean; fechar: () => void; titulo: string; children: ReactNode }) {
   return (
